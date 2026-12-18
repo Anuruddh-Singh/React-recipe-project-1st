@@ -3,16 +3,21 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
+import useLoading from '../hooks/useLoading';
 
 function recipeDetail() {
     const { id } = useParams();
 
 
     const [recipe, setrecipe] = useState({});
-    const [loading, setLoading] = useState(true)
+    // const [loading, setLoading] = useState(true)
     const [errorMsg, setErrorMsg] = useState("")
 
+    const {loading, startloading, stoploading } = useLoading();
+
+
     async function fetchrecipe(params) {
+       startloading()
         try {
             const { data } = await axios.get(`https://dummyjson.com/recipes/${id}`)
             console.log(data);
@@ -22,8 +27,9 @@ function recipeDetail() {
             setErrorMsg("Could not load recipe details. Please try again.")
         }
 
-            setLoading(false);
-            
+            // setLoading(false);
+            stoploading();
+
 
     }
 
